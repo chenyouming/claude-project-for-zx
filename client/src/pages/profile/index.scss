@@ -1,0 +1,72 @@
+.profile-guest {
+  text-align: center;
+  padding: 80px 24px;
+
+  &__icon { font-size: 64px; display: block; margin-bottom: 16px; }
+  &__text { font-size: 15px; color: #888; display: block; margin-bottom: 24px; }
+  &__btn {
+    display: inline-block;
+    background: #ff6b6b;
+    color: #fff;
+    padding: 10px 32px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  padding: 32px 16px 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  background: #ffffff30;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.profile-nickname {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-stage {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 6px;
+  display: block;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px;
+  border-bottom: 8px solid #f8f9fa;
+
+  &__item { text-align: center; }
+  &__num { font-size: 18px; font-weight: 700; display: block; }
+  &__label { font-size: 11px; color: #999; }
+}
+
+.profile-menu {
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f8f8f8;
+    font-size: 14px;
+  }
+
+  &__arrow { color: #ccc; }
+  &__stage { font-size: 13px; color: #ff6b6b; }
+}
