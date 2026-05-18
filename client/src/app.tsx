@@ -1,13 +1,13 @@
-import { PropsWithChildren } from 'react'
-import { useLaunch } from '@tarojs/taro'
-import './app.scss'
+import { useEffect } from "react";
+import { useUserStore } from "./stores/userStore";
+import "./app.scss";
 
-function App({ children }: PropsWithChildren<object>) {
-  useLaunch(() => {
-    console.log('App launched.')
-  })
+export default function App(props: any) {
+  const checkAuth = useUserStore((s) => s.checkAuth);
 
-  return children
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  return props.children;
 }
-
-export default App
