@@ -6,14 +6,5 @@ export default {
     stats: true
   },
   mini: {},
-  h5: {
-    devServer: {
-      proxy: {
-        '/api': {
-          target: 'http://localhost:3000',
-          changeOrigin: true,
-        },
-      },
-    },
-  },
+  h5: {}
 } satisfies UserConfigExport<'webpack5'>

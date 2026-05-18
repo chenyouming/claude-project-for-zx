@@ -53,6 +53,14 @@ export default defineConfig<'webpack5'>({
     router: {
       mode: 'browser'
     },
+    devServer: {
+      proxy: {
+        '/api': {
+          target: 'http://localhost:3000',
+          changeOrigin: true,
+        },
+      },
+    },
     postcss: {
       autoprefixer: {
         enable: true,
