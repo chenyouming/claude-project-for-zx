@@ -1,0 +1,40 @@
+<h2>公众号 + 小程序，选什么技术栈？</h2>
+<p class="subtitle">核心问题是：一套代码同时覆盖 H5 和微信小程序</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Taro（React 语法）— 一套代码双端运行</h3>
+      <p>用 React 写一套代码，Taro 编译成 H5 和微信小程序两端。UI 库用 NutUI 或 Taro UI。缺点：不能用 Next.js 的 SSR/ISR，SEO 弱，但微信内浏览 SEO 本身不重要。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>一套代码两处跑，维护成本低</li><li>React 语法，上手快</li><li>社区活跃，中文资料多</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>编译层有坑，复杂交互要调兼容</li><li>无 SSR，首屏加载比 Next.js 慢</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>uni-app（Vue 语法）— 跨端更广</h3>
+      <p>用 Vue 写一套代码，编译到 H5 + 微信小程序 + 甚至 App。生态最大，插件市场丰富。缺点：Vue 生态，React 用户需要适应。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>跨端能力最强（H5/小程序/App）</li><li>插件生态最丰富</li><li>IDE(HBuilderX) 开发体验好</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Vue 语法，不是 React</li><li>同样无 SSR</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Next.js H5 为主 + 小程序用 web-view 嵌入</h3>
+      <p>主力用 Next.js 做 H5 网站（公众号内浏览器访问），小程序只做一个壳，用 web-view 组件把 H5 网页嵌入进去。成本最低，但 web-view 体验不如原生小程序页面。</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>开发成本最低，只需做一个 H5 站</li><li>Next.js 生态完整，SSR/ISR 都有</li><li>部署简单（Vercel）</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>小程序端体验受限（web-view 不能调小程序原生能力）</li><li>不能利用微信登录/支付等原生 API</li><li>审核可能被拒（纯 web-view 小程序）</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

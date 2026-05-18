@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>装修避坑指南</title>
+  <script>
+    !(function (n) {
+      function e() {
+        var e = n.document.documentElement,
+          t = e.getBoundingClientRect().width;
+        e.style.fontSize =
+          t >= 640 ? '40px' : t <= 320 ? '20px' : (t / 375) * 20 + 'px';
+      }
+      n.addEventListener('resize', function () {
+        e();
+      }),
+        e();
+    })(window);
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>
