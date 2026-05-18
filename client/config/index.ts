@@ -54,6 +54,13 @@ export default defineConfig<'webpack5'>({
       mode: 'browser'
     },
     devServer: {
+      client: {
+        overlay: {
+          warnings: false,
+          errors: true,
+          runtimeErrors: true,
+        },
+      },
       proxy: {
         '/api': {
           target: 'http://localhost:3000',
