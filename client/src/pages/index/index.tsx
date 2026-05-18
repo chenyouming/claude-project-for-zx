@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { View, Text } from "@tarojs/components";
+import { useEffect, useState } from "react";
+import { View, Text, ScrollView } from "@tarojs/components";
 import Taro, { useDidShow } from "@tarojs/taro";
 import { useFeedStore } from "../../stores/feedStore";
 import { useUserStore } from "../../stores/userStore";
@@ -19,7 +19,7 @@ const TABS = [
 ];
 
 export default function HomePage() {
-  const { posts, loading, stages, activeStageId, activeTab, setStages, setStage, setTab, loadPosts } = useFeedStore();
+  const { posts, loading, stages, activeStageId, activeTab, setStages, setStage, setTab, loadPosts, refresh, hasMore } = useFeedStore();
   const user = useUserStore((s) => s.user);
   const loadBookmarks = useBookmarkStore((s) => s.load);
 
@@ -33,11 +33,25 @@ export default function HomePage() {
     // Refresh when returning from other pages
   });
 
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await refresh();
+    setRefreshing(false);
+  };
+
+  const handleScrollToLower = () => {
+    if (!loading && hasMore) {
+      loadPosts();
+    }
+  };
+
   const goSearch = () => Taro.navigateTo({ url: "/pages/discover/index" });
   const goProfile = () => Taro.navigateTo({ url: "/pages/profile/index" });
 
   return (
-    <View className="page-container">
+    <View className="page-container home-page">
       {/* Header */}
       <View className="home-header">
         <Text className="home-header__title">🏠 装修避坑指南</Text>
@@ -54,7 +68,15 @@ export default function HomePage() {
       <CategoryTabs tabs={TABS} active={activeTab} onChange={(tab) => setTab(tab)} />
 
       {/* Feed List */}
-      <View className="home-feed">
+      <ScrollView
+        className="home-feed"
+        scrollY
+        refresherEnabled
+        refresherTriggered={refreshing}
+        onRefresherRefresh={handleRefresh}
+        onScrollToLower={handleScrollToLower}
+        lowerThreshold={100}
+      >
         {posts.map((post) => (
           <FeedCard key={post.id} post={post} />
         ))}
@@ -62,7 +84,10 @@ export default function HomePage() {
         {!loading && posts.length === 0 && (
           <View className="home-feed__empty"><Text>暂无内容</Text></View>
         )}
-      </View>
+        {!loading && !hasMore && posts.length > 0 && (
+          <View className="home-feed__end"><Text>没有更多内容了</Text></View>
+        )}
+      </ScrollView>
     </View>
   );
 }

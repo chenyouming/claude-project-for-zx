@@ -1,3 +1,10 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
 .home-header {
   display: flex;
   justify-content: space-between;
@@ -20,7 +27,10 @@
 }
 
 .home-feed {
-  &__loading, &__empty {
+  flex: 1;
+  min-height: 0;
+
+  &__loading, &__empty, &__end {
     text-align: center;
     padding: 40px 0;
     color: #999;
