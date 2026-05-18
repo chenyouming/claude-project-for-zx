@@ -1,7 +1,29 @@
-.index {
+.home-header {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  height: 100vh;
-  font-size: 36px;
+  padding: 16px 16px 0;
+
+  &__title {
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__icon {
+    font-size: 20px;
+  }
+}
+
+.home-feed {
+  &__loading, &__empty {
+    text-align: center;
+    padding: 40px 0;
+    color: #999;
+    font-size: 14px;
+  }
 }
