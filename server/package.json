@@ -20,6 +20,9 @@
     "bcryptjs": "^2.4.3",
     "jose": "^5.0.0"
   },
+  "prisma": {
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^18.2.0",

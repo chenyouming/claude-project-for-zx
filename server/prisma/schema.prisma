@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  nickname     String
+  avatar       String?
+  stageId      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  bookmarks      Bookmark[]
+  userCategories UserCategory[]
+}
+
+model Category {
+  id        String @id @default(cuid())
+  name      String
+  slug      String @unique
+  icon      String
+  sortOrder Int    @default(0)
+
+  posts          Post[]
+  userCategories UserCategory[]
+}
+
+model Stage {
+  id        String @id @default(cuid())
+  name      String
+  slug      String @unique
+  icon      String
+  sortOrder Int    @default(0)
+
+  posts Post[]
+}
+
+model ContentTag {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  color String @default("#ff6b6b")
+
+  posts PostContentTag[]
+}
+
+model Post {
+  id            String   @id @default(cuid())
+  title         String
+  summary       String
+  body          String
+  coverImageUrl String?
+  categoryId    String
+  stageId       String
+  viewCount     Int      @default(0)
+  likeCount     Int      @default(0)
+  bookmarkCount Int      @default(0)
+  publishedAt   DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  category Category @relation(fields: [categoryId], references: [id])
+  stage    Stage    @relation(fields: [stageId], references: [id])
+  tags     PostContentTag[]
+
+  bookmarks Bookmark[]
+}
+
+model PostContentTag {
+  id     String     @id @default(cuid())
+  postId String
+  tagId  String
+
+  post Post       @relation(fields: [postId], references: [id])
+  tag  ContentTag @relation(fields: [tagId], references: [id])
+
+  @@unique([postId, tagId])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  postId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  post Post @relation(fields: [postId], references: [id])
+
+  @@unique([userId, postId])
+}
+
+model UserCategory {
+  id         String   @id @default(cuid())
+  userId     String
+  categoryId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  category Category @relation(fields: [categoryId], references: [id])
+
+  @@unique([userId, categoryId])
+}
