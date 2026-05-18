@@ -63,16 +63,16 @@ export default function ProfilePage() {
         <View className="profile-menu__item" onClick={goBookmarks}>
           <Text>📑 我的收藏</Text><Text className="profile-menu__arrow">›</Text>
         </View>
-        <View className="profile-menu__item">
+        <View className="profile-menu__item" onClick={() => Taro.switchTab({ url: "/pages/discover/index" })}>
           <Text>🏷️ 关注的话题</Text><Text className="profile-menu__arrow">›</Text>
         </View>
-        <View className="profile-menu__item">
-          <Text>📍 我的装修阶段</Text><Text className="profile-menu__stage">水电改造 ›</Text>
+        <View className="profile-menu__item" onClick={() => Taro.switchTab({ url: "/pages/discover/index" })}>
+          <Text>📍 我的装修阶段</Text><Text className="profile-menu__stage">{user.stageId ? (stageNames[user.stageId] || "未设置") : "未设置"} ›</Text>
         </View>
-        <View className="profile-menu__item">
+        <View className="profile-menu__item" onClick={() => Taro.showToast({ title: "功能开发中", icon: "none" })}>
           <Text>👁 浏览历史</Text><Text className="profile-menu__arrow">›</Text>
         </View>
-        <View className="profile-menu__item">
+        <View className="profile-menu__item" onClick={() => Taro.showToast({ title: "功能开发中", icon: "none" })}>
           <Text>⚙️ 设置</Text><Text className="profile-menu__arrow">›</Text>
         </View>
       </View>

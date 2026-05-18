@@ -38,6 +38,10 @@ export default function DetailPage() {
 
   const goBack = () => Taro.navigateBack();
 
+  const handleShare = () => {
+    Taro.showToast({ title: "点击右上角分享给朋友", icon: "none" });
+  };
+
   if (loading) return <View className="page-container"><View className="detail-loading">加载中...</View></View>;
   if (!post) return <View className="page-container"><View className="detail-loading">内容不存在</View></View>;
 
@@ -106,7 +110,7 @@ export default function DetailPage() {
           <Text className="detail-bar__icon">💬</Text>
           <Text className="detail-bar__text">评论</Text>
         </View>
-        <View className="detail-bar__item">
+        <View className="detail-bar__item" onClick={handleShare}>
           <Text className="detail-bar__icon">🔗</Text>
           <Text className="detail-bar__text">分享</Text>
         </View>

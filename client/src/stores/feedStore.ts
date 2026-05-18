@@ -10,9 +10,11 @@ interface FeedState {
   stages: Stage[];
   page: number;
   hasMore: boolean;
+  pendingStageId: string | null;
   setStages: (stages: Stage[]) => void;
   setStage: (stageId: string | null) => void;
   setTab: (tab: string) => void;
+  setPendingStage: (stageId: string | null) => void;
   loadPosts: (reset?: boolean) => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -25,6 +27,7 @@ export const useFeedStore = create<FeedState>((set, get) => ({
   stages: [],
   page: 1,
   hasMore: true,
+  pendingStageId: null,
 
   setStages: (stages) => set({ stages }),
 
@@ -37,6 +40,8 @@ export const useFeedStore = create<FeedState>((set, get) => ({
     set({ activeTab: tab, page: 1, posts: [] });
     get().loadPosts(true);
   },
+
+  setPendingStage: (stageId) => set({ pendingStageId: stageId }),
 
   loadPosts: async (reset = false) => {
     const { activeStageId, activeTab, page, loading } = get();

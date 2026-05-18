@@ -19,7 +19,7 @@ const TABS = [
 ];
 
 export default function HomePage() {
-  const { posts, loading, stages, activeStageId, activeTab, setStages, setStage, setTab, loadPosts, refresh, hasMore } = useFeedStore();
+  const { posts, loading, stages, activeStageId, activeTab, pendingStageId, setStages, setStage, setTab, setPendingStage, loadPosts, refresh, hasMore } = useFeedStore();
   const user = useUserStore((s) => s.user);
   const loadBookmarks = useBookmarkStore((s) => s.load);
 
@@ -30,7 +30,10 @@ export default function HomePage() {
   }, []);
 
   useDidShow(() => {
-    // Refresh when returning from other pages
+    if (pendingStageId) {
+      setStage(pendingStageId);
+      setPendingStage(null);
+    }
   });
 
   const [refreshing, setRefreshing] = useState(false);
