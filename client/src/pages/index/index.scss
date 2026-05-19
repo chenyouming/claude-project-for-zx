@@ -3,20 +3,22 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
-  background: #F5F5F5;
+  background: var(--color-bg);
 }
 
 .home-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 16px;
-  background: #FFFFFF;
+  padding: 14px var(--space-page);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-header);
 
   &__title {
     font-size: 22px;
-    font-weight: 700;
-    color: #1A1A1A;
+    font-weight: 800;
+    color: var(--color-text);
+    letter-spacing: 0.02em;
   }
 
   &__actions {
@@ -27,12 +29,19 @@
   &__search {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background: #F5F5F5;
-    border-radius: 16px;
-    padding: 7px 14px;
+    gap: 6px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-full);
+    padding: 8px 16px;
     font-size: 13px;
-    color: #999;
+    color: var(--color-text-muted);
+    transition: all 0.2s;
+
+    &:active {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
   }
 
   &__search-icon {
@@ -41,18 +50,41 @@
 
   &__search-text {
     font-size: 13px;
-    color: #999;
+    color: var(--color-text-muted);
+  }
+
+  &__profile {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+
+    &:active {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+  }
+
+  &__profile-icon {
+    font-size: 18px;
+    line-height: 1;
   }
 }
 
 .home-feed {
   flex: 1;
   min-height: 0;
+  padding: 4px 0 0;
 
   &__loading, &__empty, &__end {
     text-align: center;
     padding: 48px 0;
-    color: #BBB;
+    color: var(--color-text-muted);
     font-size: 14px;
   }
 

@@ -51,6 +51,7 @@ export default function HomePage() {
   };
 
   const goSearch = () => Taro.navigateTo({ url: "/pages/discover/index" });
+  const goProfile = () => Taro.navigateTo({ url: "/pages/profile/index" });
 
   return (
     <View className="page-container home-page">
@@ -61,6 +62,9 @@ export default function HomePage() {
           <View className="home-header__search" onClick={goSearch}>
             <Text className="home-header__search-icon">🔍</Text>
             <Text className="home-header__search-text">搜索</Text>
+          </View>
+          <View className="home-header__profile" onClick={goProfile}>
+            <Text className="home-header__profile-icon">👤</Text>
           </View>
         </View>
       </View>

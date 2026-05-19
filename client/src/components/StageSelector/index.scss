@@ -1,17 +1,13 @@
 .stage-selector {
-  padding: 12px 16px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #F0F0F0;
+  padding: 10px 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
 
-  &__label {
-    display: none;
-  }
-
-  &__list {
-    display: flex;
-    gap: 8px;
-    white-space: nowrap;
+  &__scroll {
+    width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
     -webkit-overflow-scrolling: touch;
 
     &::-webkit-scrollbar {
@@ -19,21 +15,37 @@
     }
   }
 
+  &__list {
+    display: flex;
+    gap: 8px;
+    padding: 0 var(--space-page);
+  }
+
   &__item {
     display: inline-block;
-    padding: 7px 14px;
-    border-radius: 20px;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
     font-size: 13px;
-    background: #F5F5F5;
-    color: #666;
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
     flex-shrink: 0;
     font-weight: 500;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+
+    &:active {
+      background: var(--color-primary-light);
+    }
 
     &--active {
-      background: #FE2C55;
+      background: var(--color-primary);
       color: #FFFFFF;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: var(--shadow-button);
+
+      &:active {
+        background: var(--color-primary-dark);
+      }
     }
   }
 }

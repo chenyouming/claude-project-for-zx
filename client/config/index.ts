@@ -17,6 +17,7 @@ export default defineConfig<'webpack5'>({
   },
   copy: {
     patterns: [
+      { from: 'src/static/tabbar', to: 'static/tabbar' },
     ],
     options: {
     }

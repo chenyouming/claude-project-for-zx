@@ -4,6 +4,7 @@ import Taro, { useRouter } from "@tarojs/taro";
 import { fetchPost } from "../../services/posts";
 import { useBookmarkStore } from "../../stores/bookmarkStore";
 import { useUserStore } from "../../stores/userStore";
+import { useHistoryStore } from "../../stores/historyStore";
 import type { Post } from "../../types";
 import "./index.scss";
 
@@ -14,12 +15,14 @@ export default function DetailPage() {
   const [loading, setLoading] = useState(true);
   const user = useUserStore((s) => s.user);
   const { add, remove, isBookmarked } = useBookmarkStore();
+  const addHistory = useHistoryStore((s) => s.add);
 
   useEffect(() => {
     if (!id) return;
     fetchPost(id).then((p) => {
       setPost(p);
       setLoading(false);
+      addHistory(p);
     });
   }, [id]);
 
@@ -36,10 +39,39 @@ export default function DetailPage() {
     }
   };
 
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+
+  useEffect(() => {
+    if (post) {
+      setLikeCount(post.likeCount);
+    }
+  }, [post]);
+
   const goBack = () => Taro.navigateBack();
 
+  const handleLike = () => {
+    if (!user) {
+      Taro.navigateTo({ url: "/pages/login/index" });
+      return;
+    }
+    if (liked) {
+      setLiked(false);
+      setLikeCount((c) => c - 1);
+    } else {
+      setLiked(true);
+      setLikeCount((c) => c + 1);
+    }
+  };
+
   const handleShare = () => {
-    Taro.showToast({ title: "点击右上角分享给朋友", icon: "none" });
+    if (typeof navigator !== "undefined" && navigator.share) {
+      navigator.share({ title: post?.title, url: window.location.href }).catch(() => {});
+    } else {
+      Taro.setClipboardData({ data: window.location.href }).then(() => {
+        Taro.showToast({ title: "链接已复制，去分享给朋友吧", icon: "none" });
+      });
+    }
   };
 
   if (loading) return <View className="page-container"><View className="detail-loading">加载中...</View></View>;
@@ -52,9 +84,11 @@ export default function DetailPage() {
     <View className="page-container">
       {/* Header */}
       <View className="detail-header">
-        <Text className="detail-header__back" onClick={goBack}>←</Text>
+        <View className="detail-header__back" onClick={goBack}>
+          <Text className="detail-header__back-icon">&#8249;</Text>
+        </View>
         <Text className="detail-header__title">避坑详情</Text>
-        <Text className="detail-header__action">⋯</Text>
+        <View className="detail-header__spacer" />
       </View>
 
       {/* Cover */}
@@ -83,12 +117,12 @@ export default function DetailPage() {
 
         {/* Meta */}
         <View className="detail-meta">
-          <Text>👁 {post.viewCount} 次阅读</Text>
+          <Text>{post.viewCount} 次阅读</Text>
           <Text>·</Text>
           <Text>{formatTimeAgo(post.publishedAt)}</Text>
         </View>
 
-        {/* Body - render markdown-like text as styled paragraphs */}
+        {/* Body */}
         <View className="detail-content">
           {post.body && formatBody(post.body).map((html, i) => (
             <View key={i} dangerouslySetInnerHTML={{ __html: html }} />
@@ -98,20 +132,16 @@ export default function DetailPage() {
 
       {/* Bottom Bar */}
       <View className="detail-bar">
-        <View className="detail-bar__item">
-          <Text className="detail-bar__icon">❤️</Text>
-          <Text className="detail-bar__text">{post.likeCount}</Text>
+        <View className={`detail-bar__item ${liked ? "detail-bar__item--active" : ""}`} onClick={handleLike}>
+          <Text className="detail-bar__icon">{liked ? "♥" : "♡"}</Text>
+          <Text className="detail-bar__text">{likeCount}</Text>
         </View>
         <View className={`detail-bar__item ${bookmarked ? "detail-bar__item--active" : ""}`} onClick={handleBookmark}>
-          <Text className="detail-bar__icon">📑</Text>
+          <Text className="detail-bar__icon">{bookmarked ? "★" : "☆"}</Text>
           <Text className="detail-bar__text">{bookmarked ? "已收藏" : "收藏"}</Text>
         </View>
-        <View className="detail-bar__item">
-          <Text className="detail-bar__icon">💬</Text>
-          <Text className="detail-bar__text">评论</Text>
-        </View>
         <View className="detail-bar__item" onClick={handleShare}>
-          <Text className="detail-bar__icon">🔗</Text>
+          <Text className="detail-bar__icon">↗</Text>
           <Text className="detail-bar__text">分享</Text>
         </View>
       </View>

@@ -2,18 +2,37 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #F0F0F0;
+  padding: 14px var(--space-page);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-header);
 
-  &__back { font-size: 22px; color: #1A1A1A; }
-  &__title { font-size: 17px; font-weight: 600; color: #1A1A1A; }
+  &__back {
+    font-size: 22px;
+    color: var(--color-text);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    &:active {
+      background: var(--color-bg);
+    }
+  }
+
+  &__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
 }
 
 .bookmarks-loading, .bookmarks-empty {
   text-align: center;
   padding: 80px 0;
-  color: #BBB;
+  color: var(--color-text-muted);
   font-size: 15px;
 }
 
@@ -23,8 +42,9 @@
     display: block;
     width: 64px;
     height: 64px;
-    margin: 0 auto 14px;
-    background: #F0F0F0;
+    margin: 0 auto 16px;
+    background: var(--color-bg-alt);
     border-radius: 50%;
+    border: 2px solid var(--color-border);
   }
 }
