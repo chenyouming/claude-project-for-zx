@@ -3,28 +3,28 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  background: rgba(15, 21, 32, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F0F0;
 
-  &__back { font-size: 22px; color: #E8ECF1; }
-  &__title { font-size: 17px; font-weight: 700; color: #E8ECF1; }
+  &__back { font-size: 22px; color: #1A1A1A; }
+  &__title { font-size: 17px; font-weight: 600; color: #1A1A1A; }
 }
 
 .bookmarks-loading, .bookmarks-empty {
   text-align: center;
   padding: 80px 0;
-  color: #4A5168;
+  color: #BBB;
   font-size: 15px;
 }
 
 .bookmarks-empty {
   &::before {
-    content: '\1F4D1';
+    content: '';
     display: block;
-    font-size: 48px;
-    margin-bottom: 14px;
-    opacity: 0.3;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    background: #F0F0F0;
+    border-radius: 50%;
   }
 }

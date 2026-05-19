@@ -126,9 +126,9 @@ function formatBody(body: string): string[] {
     .map((p) => {
       if (p.startsWith("**") && p.includes("**")) {
         const clean = p.replace(/\*\*/g, "");
-        return `<p style="font-size:17px;font-weight:700;margin:16px 0 8px;">${clean}</p>`;
+        return `<p style="font-size:17px;font-weight:700;margin:18px 0 10px;color:#1A1A1A;">${clean}</p>`;
       }
-      return `<p style="font-size:15px;color:#333;line-height:1.8;margin-bottom:12px;">${p.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</p>`;
+      return `<p style="font-size:15px;color:#333;line-height:1.85;margin-bottom:14px;">${p.replace(/\*\*(.*?)\*\*/g, "<strong style='color:#1A1A1A;'>$1</strong>")}</p>`;
     });
 }
 

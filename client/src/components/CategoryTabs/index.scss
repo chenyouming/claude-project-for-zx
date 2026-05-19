@@ -1,20 +1,31 @@
 .category-tabs {
   display: flex;
-  gap: 0;
-  padding: 4px 16px 0;
-  background: #0F1520;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 0 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F0F0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: 4px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   &__item {
-    padding: 13px 4px;
+    padding: 14px 6px;
     font-size: 15px;
-    color: #5A6278;
+    color: #999;
     position: relative;
-    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: color 0.2s;
 
+    + .category-tabs__item {
+      margin-left: 12px;
+    }
+
     &--active {
-      color: #00D4FF;
+      color: #1A1A1A;
       font-weight: 700;
 
       &::after {
@@ -23,11 +34,10 @@
         bottom: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: 22px;
-        height: 2px;
+        width: 20px;
+        height: 3px;
         border-radius: 2px;
-        background: #00D4FF;
-        box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        background: #FE2C55;
       }
     }
   }

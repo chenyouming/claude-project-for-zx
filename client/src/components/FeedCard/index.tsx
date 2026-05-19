@@ -14,14 +14,6 @@ export default function FeedCard({ post, showCategory = true }: Props) {
   };
 
   const mainTag = post.tags[0];
-  const tagConfig: Record<string, { icon: string; color: string }> = {
-    pitfall: { icon: "🔴", color: "#ffe0e0" },
-    saving: { icon: "💡", color: "#e8f4fd" },
-    checklist: { icon: "📋", color: "#f0fff0" },
-    tips: { icon: "📌", color: "#f5f0ff" },
-    material: { icon: "🧱", color: "#fff5f0" },
-  };
-  const tagInfo = mainTag ? tagConfig[mainTag.slug] || tagConfig.pitfall : tagConfig.pitfall;
 
   return (
     <View className="feed-card" onClick={goDetail}>
@@ -30,9 +22,9 @@ export default function FeedCard({ post, showCategory = true }: Props) {
           {mainTag && (
             <Text
               className="feed-card__tag"
-              style={{ background: tagInfo.color, color: mainTag.color }}
+              style={{ background: mainTag.color + "18", color: mainTag.color }}
             >
-              {tagInfo.icon} {mainTag.name}
+              {mainTag.name}
             </Text>
           )}
           {showCategory && post.category && (
@@ -42,9 +34,8 @@ export default function FeedCard({ post, showCategory = true }: Props) {
         <Text className="feed-card__title">{post.title}</Text>
         <Text className="feed-card__summary">{post.summary}</Text>
         <View className="feed-card__stats">
-          <Text>👁 {formatCount(post.viewCount)}</Text>
-          <Text>❤️ {formatCount(post.likeCount)}</Text>
-          <Text>💬 {formatCount(post.bookmarkCount)}</Text>
+          <Text>{formatCount(post.viewCount)} 阅读</Text>
+          <Text>{formatCount(post.likeCount)} 赞</Text>
           <Text>{formatTimeAgo(post.publishedAt)}</Text>
         </View>
       </View>
@@ -52,9 +43,7 @@ export default function FeedCard({ post, showCategory = true }: Props) {
         {post.coverImageUrl ? (
           <Image src={post.coverImageUrl} mode="aspectFill" className="feed-card__img" />
         ) : (
-          <View className="feed-card__placeholder">
-            <Text>{post.stage?.icon || "🏠"}</Text>
-          </View>
+          <View className="feed-card__placeholder" />
         )}
       </View>
     </View>

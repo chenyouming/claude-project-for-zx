@@ -3,34 +3,30 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
-  background: #0F1520;
+  background: #F5F5F5;
 }
 
 .home-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 16px 12px;
-  background: rgba(15, 21, 32, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 16px;
+  background: #FFFFFF;
 
   &__title {
-    font-size: 24px;
-    font-weight: 800;
-    color: #E8ECF1;
-    letter-spacing: -0.3px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1A1A1A;
   }
 
   &__actions {
     display: flex;
-    gap: 16px;
+    gap: 18px;
   }
 
   &__icon {
     font-size: 22px;
-    color: #5A6278;
+    color: #333;
   }
 }
 
@@ -40,18 +36,20 @@
 
   &__loading, &__empty, &__end {
     text-align: center;
-    padding: 60px 0;
-    color: #4A5168;
+    padding: 48px 0;
+    color: #BBB;
     font-size: 14px;
   }
 
   &__empty {
     &::before {
-      content: '\1F3E0';
+      content: '';
       display: block;
-      font-size: 48px;
-      margin-bottom: 12px;
-      opacity: 0.4;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      background: #F0F0F0;
+      border-radius: 50%;
     }
   }
 }
