@@ -51,16 +51,17 @@ export default function HomePage() {
   };
 
   const goSearch = () => Taro.navigateTo({ url: "/pages/discover/index" });
-  const goProfile = () => Taro.navigateTo({ url: "/pages/profile/index" });
 
   return (
     <View className="page-container home-page">
       {/* Header */}
       <View className="home-header">
-        <Text className="home-header__title">🏠 装修避坑指南</Text>
+        <Text className="home-header__title">装修避坑指南</Text>
         <View className="home-header__actions">
-          <Text className="home-header__icon" onClick={goSearch}>🔍</Text>
-          <Text className="home-header__icon" onClick={goProfile}>👤</Text>
+          <View className="home-header__search" onClick={goSearch}>
+            <Text className="home-header__search-icon">🔍</Text>
+            <Text className="home-header__search-text">搜索</Text>
+          </View>
         </View>
       </View>
 

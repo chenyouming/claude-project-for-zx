@@ -21,7 +21,7 @@ export default function ProfilePage() {
     return (
       <View className="page-container">
         <View className="profile-guest">
-          <Text className="profile-guest__icon">😊</Text>
+          <View className="profile-guest__avatar" />
           <Text className="profile-guest__text">登录后享受个性化推荐</Text>
           <View className="profile-guest__btn" onClick={goLogin}>登录 / 注册</View>
         </View>
@@ -61,19 +61,24 @@ export default function ProfilePage() {
 
       <View className="profile-menu">
         <View className="profile-menu__item" onClick={goBookmarks}>
-          <Text>📑 我的收藏</Text><Text className="profile-menu__arrow">›</Text>
+          <Text className="profile-menu__label">我的收藏</Text>
+          <Text className="profile-menu__value">{bookmarks.length}篇</Text>
         </View>
         <View className="profile-menu__item" onClick={() => Taro.switchTab({ url: "/pages/discover/index" })}>
-          <Text>🏷️ 关注的话题</Text><Text className="profile-menu__arrow">›</Text>
+          <Text className="profile-menu__label">关注的话题</Text>
+          <Text className="profile-menu__arrow">›</Text>
         </View>
         <View className="profile-menu__item" onClick={() => Taro.switchTab({ url: "/pages/discover/index" })}>
-          <Text>📍 我的装修阶段</Text><Text className="profile-menu__stage">{user.stageId ? (stageNames[user.stageId] || "未设置") : "未设置"} ›</Text>
+          <Text className="profile-menu__label">我的装修阶段</Text>
+          <Text className="profile-menu__stage">{user.stageId ? (stageNames[user.stageId] || "未设置") : "未设置"}</Text>
         </View>
         <View className="profile-menu__item" onClick={() => Taro.showToast({ title: "功能开发中", icon: "none" })}>
-          <Text>👁 浏览历史</Text><Text className="profile-menu__arrow">›</Text>
+          <Text className="profile-menu__label">浏览历史</Text>
+          <Text className="profile-menu__arrow">›</Text>
         </View>
         <View className="profile-menu__item" onClick={() => Taro.showToast({ title: "功能开发中", icon: "none" })}>
-          <Text>⚙️ 设置</Text><Text className="profile-menu__arrow">›</Text>
+          <Text className="profile-menu__label">设置</Text>
+          <Text className="profile-menu__arrow">›</Text>
         </View>
       </View>
     </View>

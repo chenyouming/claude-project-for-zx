@@ -15,13 +15,13 @@ export default defineAppConfig({
   },
   tabBar: {
     color: "#999",
-    selectedColor: "#ff6b6b",
-    backgroundColor: "#fff",
+    selectedColor: "#FE2C55",
+    backgroundColor: "#FFFFFF",
     borderStyle: "white",
     list: [
-      { pagePath: "pages/index/index", text: "首页" },
-      { pagePath: "pages/discover/index", text: "发现" },
-      { pagePath: "pages/profile/index", text: "我的" },
+      { pagePath: "pages/index/index", text: "\u{1F3E0} 首页" },
+      { pagePath: "pages/discover/index", text: "\u{1F50D} 发现" },
+      { pagePath: "pages/profile/index", text: "\u{1F464} 我的" },
     ],
   },
 });

@@ -2,11 +2,12 @@
   text-align: center;
   padding: 100px 32px;
 
-  &__icon {
-    font-size: 64px;
-    display: block;
-    margin-bottom: 20px;
-    opacity: 0.4;
+  &__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #F0F0F0;
+    margin: 0 auto 20px;
   }
 
   &__text {
@@ -96,8 +97,6 @@
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    font-size: 15px;
-    color: #1A1A1A;
     border-bottom: 1px solid #F5F5F5;
 
     &:last-child {
@@ -107,6 +106,16 @@
     &:active {
       background: #F9F9F9;
     }
+  }
+
+  &__label {
+    font-size: 15px;
+    color: #1A1A1A;
+  }
+
+  &__value {
+    font-size: 13px;
+    color: #999;
   }
 
   &__arrow {
