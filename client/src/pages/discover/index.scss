@@ -5,36 +5,54 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #FFFFFF;
-    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
     padding: 12px 18px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.2s;
+
+    &:focus-within {
+      border-color: rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.06);
+    }
   }
 
-  &__icon { font-size: 18px; color: #B0B0B0; }
+  &__icon { font-size: 18px; color: #4A5168; }
 
   &__input {
     flex: 1;
     font-size: 15px;
     background: none;
-    color: #1A1A2E;
+    color: #E8ECF1;
+    caret-color: #00D4FF;
 
     &::placeholder {
-      color: #C0C0C0;
+      color: #4A5168;
     }
   }
 }
 
 .discover-section {
   padding: 0 16px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 
   &__title {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    color: #1A1A2E;
-    margin-bottom: 12px;
-    display: block;
+    color: #E8ECF1;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: #00D4FF;
+      border-radius: 3px;
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+    }
   }
 }
 
@@ -45,35 +63,40 @@
 
   &__item {
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: 8px;
     font-size: 13px;
     font-weight: 600;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-    transition: transform 0.15s;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.15s;
 
     &:active {
       transform: scale(0.95);
     }
 
     &:nth-child(5n+1) {
-      background: #FFF0F0;
-      color: #FF4757;
+      background: rgba(0, 212, 255, 0.08);
+      color: #00D4FF;
+      border-color: rgba(0, 212, 255, 0.15);
     }
     &:nth-child(5n+2) {
-      background: #FFF4E6;
-      color: #F59E0B;
+      background: rgba(99, 102, 241, 0.08);
+      color: #818CF8;
+      border-color: rgba(99, 102, 241, 0.15);
     }
     &:nth-child(5n+3) {
-      background: #E8F4FD;
-      color: #3B82F6;
+      background: rgba(34, 211, 238, 0.08);
+      color: #22D3EE;
+      border-color: rgba(34, 211, 238, 0.15);
     }
     &:nth-child(5n+4) {
-      background: #ECFDF5;
-      color: #10B981;
+      background: rgba(167, 139, 250, 0.08);
+      color: #A78BFA;
+      border-color: rgba(167, 139, 250, 0.15);
     }
     &:nth-child(5n+5) {
-      background: #F5F0FF;
-      color: #8B5CF6;
+      background: rgba(244, 114, 182, 0.08);
+      color: #F472B6;
+      border-color: rgba(244, 114, 182, 0.15);
     }
   }
 }
@@ -81,39 +104,77 @@
 .discover-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
 
   &__item {
-    border-radius: 16px;
-    padding: 22px 12px;
+    border-radius: 10px;
+    padding: 20px 10px;
     text-align: center;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    transition: transform 0.15s;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.15s, border-color 0.15s;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      opacity: 0.15;
+    }
 
     &:active {
       transform: scale(0.95);
+      border-color: rgba(0, 212, 255, 0.3);
     }
 
     &:nth-child(6n+1) {
-      background: linear-gradient(135deg, #FF4757, #FF6B81);
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 212, 255, 0.05));
+      border-color: rgba(0, 212, 255, 0.12);
     }
     &:nth-child(6n+2) {
-      background: linear-gradient(135deg, #667EEA, #764BA2);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(99, 102, 241, 0.05));
+      border-color: rgba(99, 102, 241, 0.12);
     }
     &:nth-child(6n+3) {
-      background: linear-gradient(135deg, #F093FB, #F5576C);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(236, 72, 153, 0.05));
+      border-color: rgba(236, 72, 153, 0.12);
     }
     &:nth-child(6n+4) {
-      background: linear-gradient(135deg, #4FACFE, #00F2FE);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.05));
+      border-color: rgba(34, 211, 238, 0.12);
     }
     &:nth-child(6n+5) {
-      background: linear-gradient(135deg, #43E97B, #38F9D7);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+      border-color: rgba(16, 185, 129, 0.12);
     }
     &:nth-child(6n+6) {
-      background: linear-gradient(135deg, #FA709A, #FEE140);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.15), rgba(244, 114, 182, 0.05));
+      border-color: rgba(244, 114, 182, 0.12);
     }
   }
 
-  &__icon { font-size: 30px; display: block; margin-bottom: 8px; }
-  &__name { font-size: 13px; color: #fff; font-weight: 700; }
+  &__icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__name {
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+
+    :nth-child(6n+1) & { color: #00D4FF; }
+    :nth-child(6n+2) & { color: #818CF8; }
+    :nth-child(6n+3) & { color: #F472B6; }
+    :nth-child(6n+4) & { color: #22D3EE; }
+    :nth-child(6n+5) & { color: #10B981; }
+    :nth-child(6n+6) & { color: #F472B6; }
+  }
 }

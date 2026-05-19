@@ -1,77 +1,83 @@
 .login-form {
-  padding: 60px 28px;
+  padding: 64px 28px;
 }
 
 .login-title {
   font-size: 28px;
   font-weight: 800;
-  color: #1A1A2E;
+  color: #E8ECF1;
   display: block;
   margin-bottom: 8px;
+  letter-spacing: -0.3px;
 }
 
 .login-subtitle {
-  font-size: 15px;
-  color: #6B7280;
+  font-size: 14px;
+  color: #5A6278;
   display: block;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .login-input {
   width: 100%;
-  border: 2px solid #F0EDE8;
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
   padding: 0 18px;
-  font-size: 16px;
+  font-size: 15px;
   margin-bottom: 14px;
-  height: 54px;
-  background: #FFFFFF;
-  color: #1A1A2E;
-  transition: border-color 0.2s;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #E8ECF1;
+  caret-color: #00D4FF;
+  transition: border-color 0.2s, box-shadow 0.2s;
 
   &::placeholder {
-    color: #B0B0B0;
+    color: #4A5168;
   }
 
   &:focus {
-    border-color: #FF4757;
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.06);
+    outline: none;
   }
 }
 
 .login-error {
-  color: #FF4757;
+  color: #F87171;
   font-size: 13px;
   display: block;
   margin-bottom: 12px;
-  background: #FFF0F0;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.15);
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .login-btn {
   width: 100%;
-  background: linear-gradient(135deg, #FF4757, #FF6B81);
+  background: linear-gradient(135deg, #00D4FF, #6366F1);
   color: #fff;
   border: none;
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 0;
-  height: 54px;
-  font-size: 17px;
+  height: 52px;
+  font-size: 16px;
   font-weight: 700;
   margin-bottom: 20px;
-  box-shadow: 0 4px 16px rgba(255, 71, 87, 0.35);
+  box-shadow: 0 4px 24px rgba(0, 212, 255, 0.25);
   transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.5px;
 
   &:active {
     transform: scale(0.97);
-    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.25);
+    box-shadow: 0 2px 12px rgba(0, 212, 255, 0.15);
   }
 }
 
 .login-switch {
   text-align: center;
-  font-size: 15px;
-  color: #FF4757;
+  font-size: 14px;
+  color: #00D4FF;
   font-weight: 600;
   display: block;
 }

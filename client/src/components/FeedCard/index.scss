@@ -1,12 +1,36 @@
 .feed-card {
   display: flex;
-  gap: 12px;
-  padding: 14px 16px;
-  margin: 8px 16px;
-  background: #FFFFFF;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  gap: 14px;
+  padding: 16px;
+  margin: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
   cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 212, 255, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
+  }
 
   &__body {
     flex: 1;
@@ -16,30 +40,32 @@
   &__meta {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   &__tag {
     padding: 3px 10px;
-    border-radius: 12px;
+    border-radius: 6px;
     font-size: 10px;
     font-weight: 600;
+    letter-spacing: 0.3px;
   }
 
   &__category {
     font-size: 11px;
-    color: #B0B0B0;
-    background: #F5F2ED;
-    padding: 2px 8px;
-    border-radius: 8px;
+    color: #5A6278;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
   }
 
   &__title {
     font-size: 17px;
     font-weight: 700;
-    color: #1A1A2E;
-    line-height: 1.35;
+    color: #E8ECF1;
+    line-height: 1.4;
     margin-bottom: 6px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -49,9 +75,9 @@
 
   &__summary {
     font-size: 13px;
-    color: #6B7280;
-    line-height: 1.5;
-    margin-bottom: 8px;
+    color: #5A6278;
+    line-height: 1.55;
+    margin-bottom: 10px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -60,22 +86,24 @@
 
   &__stats {
     display: flex;
-    gap: 12px;
+    gap: 14px;
     font-size: 11px;
-    color: #B0B0B0;
+    color: #4A5168;
   }
 
   &__image {
     width: 110px;
     height: 110px;
-    border-radius: 12px;
+    border-radius: 8px;
     flex-shrink: 0;
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   &__img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 
   &__placeholder {
@@ -85,6 +113,6 @@
     align-items: center;
     justify-content: center;
     font-size: 32px;
-    background: linear-gradient(135deg, #FF4757, #FF6B81);
+    background: linear-gradient(135deg, #00D4FF, #6366F1);
   }
 }

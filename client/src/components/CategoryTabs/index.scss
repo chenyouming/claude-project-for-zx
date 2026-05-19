@@ -2,16 +2,19 @@
   display: flex;
   gap: 0;
   padding: 4px 16px 0;
-  background: #fff;
+  background: #0F1520;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 
   &__item {
-    padding: 12px 4px;
+    padding: 13px 4px;
     font-size: 15px;
-    color: #B0B0B0;
+    color: #5A6278;
     position: relative;
+    font-weight: 500;
+    transition: color 0.2s;
 
     &--active {
-      color: #FF4757;
+      color: #00D4FF;
       font-weight: 700;
 
       &::after {
@@ -20,10 +23,11 @@
         bottom: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: 20px;
-        height: 3px;
-        border-radius: 3px;
-        background: linear-gradient(135deg, #FF4757, #FF6B81);
+        width: 22px;
+        height: 2px;
+        border-radius: 2px;
+        background: #00D4FF;
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
       }
     }
   }
