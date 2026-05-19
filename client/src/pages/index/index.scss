@@ -3,26 +3,29 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+  background: #F5F2ED;
 }
 
 .home-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 16px 0;
+  padding: 20px 16px 12px;
+  background: #FFFFFF;
 
   &__title {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 800;
+    color: #1A1A2E;
   }
 
   &__actions {
     display: flex;
-    gap: 12px;
+    gap: 16px;
   }
 
   &__icon {
-    font-size: 20px;
+    font-size: 24px;
   }
 }
 
@@ -32,8 +35,8 @@
 
   &__loading, &__empty, &__end {
     text-align: center;
-    padding: 40px 0;
-    color: #999;
+    padding: 60px 0;
+    color: #B0B0B0;
     font-size: 14px;
   }
 }

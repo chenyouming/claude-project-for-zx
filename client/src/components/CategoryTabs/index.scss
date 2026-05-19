@@ -1,19 +1,30 @@
 .category-tabs {
   display: flex;
-  gap: 16px;
-  padding: 0 16px;
-  border-bottom: 1px solid #f0f0f0;
+  gap: 0;
+  padding: 4px 16px 0;
   background: #fff;
 
   &__item {
-    padding-bottom: 10px;
+    padding: 12px 4px;
     font-size: 15px;
-    color: #888;
+    color: #B0B0B0;
+    position: relative;
 
     &--active {
-      color: #ff6b6b;
-      font-weight: 600;
-      border-bottom: 2px solid #ff6b6b;
+      color: #FF4757;
+      font-weight: 700;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #FF4757, #FF6B81);
+      }
     }
   }
 }
